@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sproutworks Consulting — Innovate, Grow, Succeed</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Questrial&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cream: #F5F3EE;
+            --charcoal: #2C2C2C;
+            --forest: #3A5A40;
+            --sage: #A3B18A;
+            --gold: #C7A877;
+            --white: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Questrial', sans-serif;
+            background-color: var(--cream);
+            color: var(--charcoal);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 4rem 2rem;
+            position: relative;
+            background: linear-gradient(135deg, var(--cream) 0%, #E8E5DC 100%);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+            opacity: 0;
+            animation: fadeIn 1s ease-out 0.3s forwards;
+        }
+
+        .sprout-icon {
+            width: 60px;
+            height: 60px;
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover .sprout-icon {
+            transform: scale(1.1);
+        }
+
+        .sprout-icon path,
+        .sprout-icon circle,
+        .sprout-icon rect,
+        .sprout-icon ellipse {
+            fill: var(--forest);
+        }
+
+        .sprout-icon .stem {
+            animation: stemGrow 0.8s ease-out 0.5s forwards;
+            transform-origin: bottom center;
+        }
+
+        .sprout-icon .leaf-left {
+            animation: leafGrowLeft 0.6s ease-out 1.3s forwards;
+            transform-origin: 60px 50px;
+            opacity: 0;
+            transform: scale(0) rotate(-35deg);
+        }
+
+        .sprout-icon .leaf-right {
+            animation: leafGrowRight 0.6s ease-out 1.5s forwards;
+            transform-origin: 60px 50px;
+            opacity: 0;
+            transform: scale(0) rotate(35deg);
+        }
+
+        .sprout-icon .bud {
+            animation: budBloom 0.5s ease-out 1.9s forwards;
+            transform-origin: center;
+            opacity: 0;
+            transform: scale(0);
+        }
+
+        @keyframes stemGrow {
+            from {
+                transform: scaleY(0);
+            }
+            to {
+                transform: scaleY(1);
+            }
+        }
+
+        @keyframes leafGrowLeft {
+            0% {
+                opacity: 0;
+                transform: scale(0) rotate(-35deg);
+            }
+            60% {
+                transform: scale(1.1) rotate(-35deg);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) rotate(-35deg);
+            }
+        }
+
+        @keyframes leafGrowRight {
+            0% {
+                opacity: 0;
+                transform: scale(0) rotate(35deg);
+            }
+            60% {
+                transform: scale(1.1) rotate(35deg);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) rotate(35deg);
+            }
+        }
+
+        @keyframes budBloom {
+            0% {
+                opacity: 0;
+                transform: scale(0);
+            }
+            60% {
+                transform: scale(1.2);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .brand-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            font-weight: 300;
+            letter-spacing: 0.05em;
+            color: var(--charcoal);
+        }
+
+        .tagline {
+            font-size: 0.95rem;
+            letter-spacing: 0.3em;
+            color: var(--forest);
+            text-transform: uppercase;
+            margin-bottom: 5rem;
+            opacity: 0;
+            animation: fadeIn 1s ease-out 0.6s forwards;
+        }
+
+        .hero-statement {
+            max-width: 900px;
+            margin: 0 auto;
+            opacity: 0;
+            animation: fadeIn 1s ease-out 0.9s forwards;
+        }
+
+        .hero-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.5rem;
+            font-weight: 300;
+            line-height: 1.3;
+            margin-bottom: 2rem;
+            color: var(--charcoal);
+        }
+
+        .hero-subtitle {
+            font-size: 1.15rem;
+            color: var(--forest);
+            line-height: 1.8;
+            max-width: 750px;
+            margin: 0 auto;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 3rem;
+            left: 50%;
+            transform: translateX(-50%);
+            opacity: 0;
+            animation: fadeIn 1s ease-out 1.5s forwards, float 3s ease-in-out infinite;
+            cursor: pointer;
+            transition: opacity 0.3s ease;
+        }
+
+        .scroll-indicator:hover {
+            opacity: 0.7;
+        }
+
+        .scroll-line {
+            width: 1px;
+            height: 60px;
+            background: linear-gradient(to bottom, var(--sage), transparent);
+        }
+
+        /* Services Section */
+        .services {
+            padding: 8rem 2rem;
+            background-color: var(--white);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 6rem;
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5rem;
+            font-weight: 300;
+            color: var(--forest);
+            margin-bottom: 1rem;
+        }
+
+        .section-divider {
+            width: 60px;
+            height: 1px;
+            background-color: var(--gold);
+            margin: 2rem auto;
+        }
+
+        .services-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 5rem;
+        }
+
+        @media (min-width: 769px) {
+            .services-grid {
+                grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            }
+        }
+
+        .service-card {
+            padding: 3rem;
+            background: linear-gradient(135deg, var(--cream) 0%, #F8F7F4 100%);
+            border: 1px solid rgba(163, 177, 138, 0.2);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            cursor: default;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        .service-card:nth-child(1) {
+            animation-delay: 0.2s;
+        }
+
+        .service-card:nth-child(2) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 3px;
+            height: 0;
+            background: linear-gradient(to bottom, var(--forest), var(--sage));
+            transition: height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .service-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            background: linear-gradient(135deg, rgba(163, 177, 138, 0.03) 0%, rgba(58, 90, 64, 0.03) 100%);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .service-card:hover::before {
+            height: 100%;
+        }
+
+        .service-card:hover::after {
+            opacity: 1;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px rgba(58, 90, 64, 0.12);
+            border-color: rgba(163, 177, 138, 0.4);
+        }
+
+        .service-card > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .service-type {
+            font-size: 0.8rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--sage);
+            margin-bottom: 1.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .service-card:hover .service-type {
+            color: var(--forest);
+        }
+
+        .service-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            font-weight: 400;
+            color: var(--charcoal);
+            margin-bottom: 1.5rem;
+            line-height: 1.3;
+            transition: color 0.3s ease;
+        }
+
+        .service-card:hover .service-title {
+            color: var(--forest);
+        }
+
+        .service-description {
+            color: var(--charcoal);
+            line-height: 1.8;
+            opacity: 0.85;
+            transition: opacity 0.3s ease;
+        }
+
+        .service-card:hover .service-description {
+            opacity: 1;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 8rem 2rem;
+            background: linear-gradient(135deg, var(--white) 0%, var(--cream) 100%);
+            color: var(--charcoal);
+            text-align: center;
+            border-top: 1px solid rgba(163, 177, 138, 0.2);
+        }
+
+        .contact-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5rem;
+            font-weight: 300;
+            margin-bottom: 1rem;
+            color: var(--forest);
+        }
+
+        .contact-divider {
+            width: 60px;
+            height: 1px;
+            background-color: var(--gold);
+            margin: 2rem auto 4rem;
+        }
+
+        .contact-methods {
+            max-width: 800px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+        }
+
+        .contact-method {
+            padding: 2.5rem;
+            background: linear-gradient(135deg, var(--cream) 0%, #F8F7F4 100%);
+            border: 1px solid rgba(163, 177, 138, 0.2);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            text-decoration: none;
+            color: var(--charcoal);
+            display: block;
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        .contact-method:nth-child(1) {
+            animation-delay: 0.2s;
+        }
+
+        .contact-method:nth-child(2) {
+            animation-delay: 0.4s;
+        }
+
+        .contact-method::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(163, 177, 138, 0.1);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s ease, height 0.6s ease;
+        }
+
+        .contact-method:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .contact-method:hover {
+            background: var(--white);
+            transform: translateY(-5px);
+            border-color: var(--forest);
+            box-shadow: 0 20px 40px rgba(58, 90, 64, 0.15);
+        }
+
+        .contact-method > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            margin: 0 auto 1.5rem;
+            opacity: 0.9;
+        }
+
+        .contact-icon svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .contact-icon path,
+        .contact-icon rect {
+            stroke: var(--forest);
+            fill: none;
+            stroke-width: 2;
+            transition: all 0.3s ease;
+        }
+
+        .contact-method:hover .contact-icon path,
+        .contact-method:hover .contact-icon rect {
+            stroke: var(--gold);
+        }
+
+        .contact-label {
+            font-size: 0.85rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            color: var(--sage);
+        }
+
+        .contact-detail {
+            font-size: 1.1rem;
+            color: var(--charcoal);
+            transition: color 0.3s ease;
+        }
+
+        .contact-method:hover .contact-detail {
+            color: var(--forest);
+        }
+
+        /* Footer */
+        .footer {
+            padding: 3rem 2rem;
+            background-color: var(--forest);
+            text-align: center;
+            color: var(--cream);
+            font-size: 0.9rem;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            50% {
+                transform: translateX(-50%) translateY(-10px);
+            }
+        }
+
+        /* Desktop Enhancements */
+        @media (min-width: 1200px) {
+            .hero-title {
+                font-size: 4rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.25rem;
+            }
+
+            .services {
+                padding: 10rem 2rem;
+            }
+
+            .services-grid {
+                gap: 6rem;
+            }
+
+            .service-card {
+                padding: 4rem;
+            }
+
+            .service-title {
+                font-size: 2.25rem;
+            }
+
+            .contact {
+                padding: 10rem 2rem;
+            }
+
+            .contact-methods {
+                gap: 4rem;
+            }
+        }
+
+        @media (min-width: 1600px) {
+            .hero-statement {
+                max-width: 1100px;
+            }
+
+            .services-grid {
+                max-width: 1400px;
+            }
+
+            .contact-methods {
+                max-width: 1000px;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero {
+                padding: 1.5rem;
+                min-height: 90vh;
+            }
+
+            .logo {
+                flex-direction: column;
+                gap: 0.5rem;
+                margin-bottom: 2rem;
+            }
+
+            .sprout-icon {
+                width: 50px;
+                height: 50px;
+            }
+
+            .brand-name {
+                font-size: 1.75rem;
+                text-align: center;
+            }
+
+            .tagline {
+                font-size: 0.75rem;
+                letter-spacing: 0.2em;
+                margin-bottom: 3rem;
+            }
+
+            .hero-title {
+                font-size: 2rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 0.95rem;
+                line-height: 1.7;
+            }
+
+            .scroll-indicator {
+                bottom: 2rem;
+            }
+
+            .services {
+                padding: 5rem 1.5rem;
+            }
+
+            .section-header {
+                margin-bottom: 4rem;
+            }
+
+            .section-title {
+                font-size: 1.75rem;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .service-card {
+                padding: 2rem 1.5rem;
+            }
+
+            .service-title {
+                font-size: 1.5rem;
+            }
+
+            .service-description {
+                font-size: 0.95rem;
+            }
+
+            .contact {
+                padding: 5rem 1.5rem;
+            }
+
+            .contact-title {
+                font-size: 1.75rem;
+            }
+
+            .contact-methods {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .contact-method {
+                padding: 2rem 1.5rem;
+            }
+
+            .footer {
+                padding: 2rem 1.5rem;
+                font-size: 0.85rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .brand-name {
+                font-size: 1.5rem;
+            }
+
+            .hero-title {
+                font-size: 1.75rem;
+            }
+
+            .hero-subtitle {
+                font-size: 0.9rem;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .service-title {
+                font-size: 1.35rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="logo">
+            <svg class="sprout-icon" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+                <!-- Stem (grows first) -->
+                <g class="stem">
+                    <rect x="57" y="45" width="6" height="55" rx="3" fill="var(--forest)"/>
+                </g>
+                
+                <!-- Left leaf (grows second) -->
+                <g class="leaf-left">
+                    <ellipse cx="40" cy="50" rx="16" ry="24" fill="var(--forest)" opacity="0.95"/>
+                    <path d="M40 35 Q40 50, 40 65" stroke="var(--sage)" stroke-width="1" fill="none" opacity="0.5"/>
+                </g>
+                
+                <!-- Right leaf (grows third) -->
+                <g class="leaf-right">
+                    <ellipse cx="80" cy="50" rx="16" ry="24" fill="var(--forest)" opacity="0.95"/>
+                    <path d="M80 35 Q80 50, 80 65" stroke="var(--sage)" stroke-width="1" fill="none" opacity="0.5"/>
+                </g>
+                
+                <!-- Center bud (blooms last) -->
+                <g class="bud">
+                    <circle cx="60" cy="38" r="6" fill="var(--sage)"/>
+                    <circle cx="60" cy="38" r="3" fill="var(--gold)" opacity="0.8"/>
+                </g>
+            </svg>
+            <h1 class="brand-name">Sproutworks Consulting</h1>
+        </div>
+        <p class="tagline">Innovate, Grow, Succeed</p>
+        
+        <div class="hero-statement">
+            <h2 class="hero-title">Small Changes, Big Impact</h2>
+            <p class="hero-subtitle">At Sproutworks, we believe big impacts start with small things. Our approach combines the spirit of possibility and data-driven, scientific methods to create quantifiable, tangible success.</p>
+        </div>
+
+        <a href="#services" class="scroll-indicator" aria-label="Scroll to services">
+            <div class="scroll-line"></div>
+        </a>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="section-header">
+            <h2 class="section-title">Services</h2>
+            <div class="section-divider"></div>
+        </div>
+
+        <div class="services-grid">
+            <div class="service-card">
+                <p class="service-type">Individuals</p>
+                <h3 class="service-title">Career Development Services</h3>
+                <p class="service-description">Our career coaching services are designed to help individuals achieve their professional goals and reach their full potential. We also offer professional development programs to enhance skills and knowledge, empowering success in career advancements and transitions.</p>
+            </div>
+
+            <div class="service-card">
+                <p class="service-type">Enterprise</p>
+                <h3 class="service-title">Project and Outcome Services</h3>
+                <p class="service-description">Our project-based services for enterprise specialize in transformation, margin optimization, process improvement, supply chain and operations strategy, and business capability delivery.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact">
+        <h2 class="contact-title">Get in Touch</h2>
+        <div class="contact-divider"></div>
+
+        <div class="contact-methods">
+            <a href="/cdn-cgi/l/email-protection#670e090108271417150812131008150c1404080914120b130e09004904080a" class="contact-method">
+                <div class="contact-icon">
+                    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="10" y="25" width="80" height="50" rx="3"/>
+                        <path d="M10 25 L50 55 L90 25"/>
+                    </svg>
+                </div>
+                <p class="contact-label">Email</p>
+                <p class="contact-detail"><span class="__cf_email__" data-cfemail="dab3b4bcb59aa9aaa8b5afaeadb5a8b1a9b9b5b4a9afb6aeb3b4bdf4b9b5b7">[email&#160;protected]</span></p>
+            </a>
+
+            <a href="#" class="contact-method">
+                <div class="contact-icon">
+                    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Calendar body -->
+                        <rect x="20" y="25" width="60" height="60" rx="3"/>
+                        <!-- Calendar header -->
+                        <rect x="20" y="25" width="60" height="15" rx="3" fill="var(--forest)" opacity="0.1"/>
+                        <!-- Binding rings -->
+                        <line x1="35" y1="20" x2="35" y2="30" stroke-width="2" stroke-linecap="round"/>
+                        <line x1="65" y1="20" x2="65" y2="30" stroke-width="2" stroke-linecap="round"/>
+                        <!-- Date marks -->
+                        <line x1="30" y1="50" x2="40" y2="50" stroke-width="2" stroke-linecap="round"/>
+                        <line x1="50" y1="50" x2="60" y2="50" stroke-width="2" stroke-linecap="round"/>
+                        <line x1="30" y1="60" x2="40" y2="60" stroke-width="2" stroke-linecap="round"/>
+                        <line x1="50" y1="60" x2="60" y2="60" stroke-width="2" stroke-linecap="round"/>
+                        <line x1="30" y1="70" x2="40" y2="70" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <p class="contact-label">Schedule</p>
+                <p class="contact-detail">Book a 30-minute meeting</p>
+            </a>
+        </div>
+    </sec
